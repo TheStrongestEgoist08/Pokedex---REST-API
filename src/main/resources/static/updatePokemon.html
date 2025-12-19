@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Update Pokémon</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+                background-color: #f0f0f0;
+            }
+
+            .form-container {
+                max-width: 600px;
+                margin: 0 auto;
+                background-color: #fff;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            }
+
+            h2 {
+                text-align: center;
+                color: #333;
+            }
+
+            .form-group {
+                margin-bottom: 15px;
+            }
+
+            label {
+                font-weight: bold;
+                display: block;
+                margin-bottom: 5px;
+                color: #555;
+            }
+            input[type="text"],
+            input[type="number"],
+            select,
+            textarea {
+                width: 100%;
+                padding: 10px;
+                font-size: 16px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                box-sizing: border-box;
+            }
+
+            select {
+                height: 40px;
+            }
+
+            textarea {
+                resize: vertical;
+            }
+
+            button {
+                background-color: #4CAF50;
+                color: white;
+                padding: 12px 24px;
+                border: none;
+                cursor: pointer;
+                border-radius: 5px;
+                margin-right: 10px;
+            }
+
+            button.back-button {
+                background-color: #ccc;
+            }
+
+            button:hover {
+                background-color: #45a049;
+            }
+            .pokemon-image {
+                width: 100%;
+                max-height: 400px;
+                object-fit: contain;
+                margin-bottom: 20px;
+                border-radius: 5px;
+                box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="form-container">
+            <h2>Update Pokémon</h2>
+            <img id="pokemonImage" class="pokemon-image" src="" alt="Pokémon Image">
+
+            <form id="pokemonForm">
+                <div class="form-group">
+                    <label for="id">ID:</label>
+                    <input type="text" id="id" name="id" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type1">Type 1:</label>
+                    <select id="type1" name="type1" required>
+                        <option value="">None</option>
+                        <option value="NORMAL">Normal</option>
+                        <option value="FIRE">Fire</option>
+                        <option value="WATER">Water</option>
+                        <option value="ELECTRIC">Electric</option>
+                        <option value="GRASS">Grass</option>
+                        <option value="ICE">Ice</option>
+                        <option value="FIGHTING">Fighting</option>
+                        <option value="POISON">Poison</option>
+                        <option value="GROUND">Ground</option>
+                        <option value="FLYING">Flying</option>
+                        <option value="PSYCHIC">Psychic</option>
+                        <option value="BUG">Bug</option>
+                        <option value="ROCK">Rock</option>
+                        <option value="GHOST">Ghost</option>
+                        <option value="DRAGON">Dragon</option>
+                        <option value="DARK">Dark</option>
+                        <option value="STEEL">Steel</option>
+                        <option value="FAIRY">Fairy</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="type2">Type 2:</label>
+                    <select id="type2" name="type2">
+                        <option value="">None</option>
+                        <option value="NORMAL">Normal</option>
+                        <option value="FIRE">Fire</option>
+                        <option value="WATER">Water</option>
+                        <option value="ELECTRIC">Electric</option>
+                        <option value="GRASS">Grass</option>
+                        <option value="ICE">Ice</option>
+                        <option value="FIGHTING">Fighting</option>
+                        <option value="POISON">Poison</option>
+                        <option value="GROUND">Ground</option>
+                        <option value="FLYING">Flying</option>
+                        <option value="PSYCHIC">Psychic</option>
+                        <option value="BUG">Bug</option>
+                        <option value="ROCK">Rock</option>
+                        <option value="GHOST">Ghost</option>
+                        <option value="DRAGON">Dragon</option>
+                        <option value="DARK">Dark</option>
+                        <option value="STEEL">Steel</option>
+                        <option value="FAIRY">Fairy</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="health">Health:</label>
+                    <input type="number" id="health" name="health" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="attack">Attack:</label>
+                    <input type="number" id="attack" name="attack" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="defense">Defense:</label>
+                    <input type="number" id="defense" name="defense" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="height">Height [m]:</label>
+                    <input type="number" id="height" name="height" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Weight [kg]:</label>
+                    <input type="number" id="weight" name="weight" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signature_move">Signature Move:</label>
+                    <input type="text" id="signature_move" name="signature_move">
+                </div>
+
+                <div class="form-group">
+                    <label for="short_description">Description:</label>
+                    <textarea id="short_description" name="short_description" rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Image URL:</label>
+                    <input type="text" id="image" name="image">
+                </div>
+
+                <button type="button" class="back-button" onclick="goBack()">Back</button>
+                <button type="button" onclick="updatePokemon()">Update Pokémon</button>
+            </form>
+        </div>
+
+    <script>
+        function fetchPokemonDetails() {
+            // Extract the 'id' parameter from the URL query string
+            var urlParams = new URLSearchParams(window.location.search);
+            var pokemonId = urlParams.get('id');
+
+            // Fetch Pokémon details from the API based on the extracted ID
+            fetch(`http://localhost:8080/api/pokemon/getPokemonByID/${pokemonId}`)
+                .then(response => response.json())
+                .then(data => {
+                    // Populate form fields with retrieved Pokémon data
+                    document.getElementById('id').value = data.id;
+                    document.getElementById('name').value = data.name;
+                    document.getElementById('type1').value = data.type1;
+                    document.getElementById('type2').value = data.type2;
+                    document.getElementById('health').value = data.health;
+                    document.getElementById('attack').value = data.attack;
+                    document.getElementById('defense').value = data.defense;
+                    document.getElementById('height').value = data.height;
+                    document.getElementById('weight').value = data.weight;
+                    document.getElementById('signature_move').value = data.signature_move;
+                    document.getElementById('short_description').value = data.short_description;
+                    document.getElementById('image').value = data.image;
+                    document.getElementById('pokemonImage').src = data.image;
+                })
+                .catch(error => {
+                    console.error('Error fetching Pokémon details:', error);
+                    alert('Failed to fetch Pokémon details. Please try again.');
+                });
+        }
+
+        function validateTypes(type1, type2) {
+            // Validate that type1 and type2 are not the same
+            if (type1 === type2) {
+                alert('Type 1 and Type 2 cannot be the same.');
+                return false;
+            }
+            return true;
+        }
+
+        function updatePokemon() {
+            var pokemonForm = document.getElementById('pokemonForm');
+
+            // Check if the form is valid
+            if (!pokemonForm.checkValidity()) {
+                // Show validation messages to the user
+                pokemonForm.reportValidity();
+                return;
+            }
+
+            // Create FormData object to easily access form data
+            var formData = new FormData(pokemonForm);
+            var pokemonId = formData.get('id');
+
+            var type1 = formData.get('type1');
+            var type2 = formData.get('type2');
+
+            // Validate type1 to ensure it's not null
+            if(type1 == null) {
+                alert('Type 1 cannot be null');
+                return;
+            }
+
+            if (!validateTypes(type1, type2)) {
+                return;
+            }
+
+            // Prepare data for updating Pokémon using a PUT request
+            fetch(`http://localhost:8080/api/pokemon/updatePokemon/${pokemonId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: formData.get('name'),
+                    type1: formData.get('type1'),
+                    type2: type2 || null,
+                    health: parseFloat(formData.get('health')),
+                    attack: parseFloat(formData.get('attack')),
+                    defense: parseFloat(formData.get('defense')),
+                    height: parseFloat(formData.get('height')),
+                    weight: parseFloat(formData.get('weight')),
+                    signature_move: formData.get('signature_move'),
+                    short_description: formData.get('short_description'),
+                    image: formData.get('image')
+                })
+            })
+                .then(response => {
+                    // Check if the response is okay
+                    if (response.ok) {
+                        alert('Pokémon updated successfully!');
+                        window.location.href = '/listOfPokemon.html';
+                    } else {
+                        throw new Error('Failed to update Pokémon.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error updating Pokémon:', error);
+                    alert('Failed to update Pokémon. Please try again.');
+                });
+        }
+
+        function goBack() {
+            // Redirect to the Pokémon list page
+            window.location.href = '/ListOfPokemon.html';
+        }
+
+        // When the DOM content is fully loaded, fetch Pokémon details
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchPokemonDetails();
+        });
+    </script>
+    </body>
+</html>

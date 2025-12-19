@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add Pokemon</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+                background-color: #f0f0f0;
+            }
+            .form-container {
+                max-width: 600px;
+                margin: 0 auto;
+                background-color: #fff;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+            h2 {
+                text-align: center;
+                margin-bottom: 20px;
+                color: #333;
+            }
+            label {
+                display: block;
+                margin-bottom: 5px;
+                color: #666;
+            }
+            input[type="text"], input[type="number"], select, textarea {
+                width: calc(100% - 16px);
+                padding: 8px;
+                margin-bottom: 10px;
+                box-sizing: border-box;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 14px;
+            }
+            select, textarea {
+                font-family: Arial, sans-serif;
+            }
+            button {
+                background-color: #4CAF50;
+                color: white;
+                padding: 10px 20px;
+                border: none;
+                cursor: pointer;
+                border-radius: 4px;
+                font-size: 16px;
+                margin-right: 10px;
+            }
+            button:hover {
+                background-color: #45a049;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            .form-group:last-child {
+                margin-bottom: 0;
+            }
+            .form-group::after {
+                content: "";
+                display: table;
+                clear: both;
+            }
+            .form-group label, .form-group input, .form-group select, .form-group textarea {
+                float: left;
+                width: 100%;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="form-container">
+        <h2>Add Pokemon</h2>
+            <form id="pokemonForm">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type1">Type 1:</label>
+                    <select id="type1" name="type1" required>
+                        <option value="">None</option>
+                        <option value="NORMAL">Normal</option>
+                        <option value="FIRE">Fire</option>
+                        <option value="WATER">Water</option>
+                        <option value="ELECTRIC">Electric</option>
+                        <option value="GRASS">Grass</option>
+                        <option value="ICE">Ice</option>
+                        <option value="FIGHTING">Fighting</option>
+                        <option value="POISON">Poison</option>
+                        <option value="GROUND">Ground</option>
+                        <option value="FLYING">Flying</option>
+                        <option value="PSYCHIC">Psychic</option>
+                        <option value="BUG">Bug</option>
+                        <option value="ROCK">Rock</option>
+                        <option value="GHOST">Ghost</option>
+                        <option value="DRAGON">Dragon</option>
+                        <option value="DARK">Dark</option>
+                        <option value="STEEL">Steel</option>
+                        <option value="FAIRY">Fairy</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="type2">Type 2:</label>
+                    <select id="type2" name="type2">
+                        <option value="">None</option>
+                        <option value="NORMAL">Normal</option>
+                        <option value="FIRE">Fire</option>
+                        <option value="WATER">Water</option>
+                        <option value="ELECTRIC">Electric</option>
+                        <option value="GRASS">Grass</option>
+                        <option value="ICE">Ice</option>
+                        <option value="FIGHTING">Fighting</option>
+                        <option value="POISON">Poison</option>
+                        <option value="GROUND">Ground</option>
+                        <option value="FLYING">Flying</option>
+                        <option value="PSYCHIC">Psychic</option>
+                        <option value="BUG">Bug</option>
+                        <option value="ROCK">Rock</option>
+                        <option value="GHOST">Ghost</option>
+                        <option value="DRAGON">Dragon</option>
+                        <option value="DARK">Dark</option>
+                        <option value="STEEL">Steel</option>
+                        <option value="FAIRY">Fairy</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="health">Health:</label>
+                    <input type="number" id="health" name="health" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="attack">Attack:</label>
+                    <input type="number" id="attack" name="attack" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="defense">Defense:</label>
+                    <input type="number" id="defense" name="defense" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="height">Height [m]:</label>
+                    <input type="number" id="height" name="height" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Weight [kg]:</label>
+                    <input type="number" id="weight" name="weight" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signature_move">Signature Move:</label>
+                    <input type="text" id="signature_move" name="signature_move">
+                </div>
+
+                <div class="form-group">
+                    <label for="short_description">Description:</label>
+                    <textarea id="short_description" name="short_description" rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Image URL:</label>
+                    <input type="text" id="image" name="image">
+                </div>
+
+                <div class="form-group">
+                    <button type="button" onclick="addPokemon()">Add Pokemon</button>
+                    <button type="button" onclick="goBack()">Back</button>
+                </div>
+            </form>
+        </div>
+
+        <script>
+            function validateTypes(type1, type2) {
+                // Check if type1 is strictly equal to type2
+                if (type1 === type2) {
+                    // Alert user if types are the same
+                    alert('Type 1 and Type 2 cannot be the same.');
+                    return false;
+                }
+                return true;
+            }
+
+            function addPokemon() {
+                // Get the form element by its ID
+                var pokemonForm = document.getElementById('pokemonForm');
+
+                // Check if the form is valid
+                if (!pokemonForm.checkValidity()) {
+                    // Show validation messages to the user
+                    pokemonForm.reportValidity();
+                    return;
+                }
+
+                // Get values from form inputs
+                var type1 = document.getElementById('type1').value;
+                var type2 = document.getElementById('type2').value;
+
+                // Validate that type1 and type2 are different
+                if (!validateTypes(type1, type2)) {
+                    return;
+                }
+
+                // Prepare data to send in the POST request
+                var pokemonData = {
+                    name: document.getElementById('name').value,
+                    type1: type1,
+                    type2: type2 || null,
+                    health: parseInt(document.getElementById('health').value),
+                    attack: parseInt(document.getElementById('attack').value),
+                    defense: parseInt(document.getElementById('defense').value),
+                    height: parseFloat(document.getElementById('height').value),
+                    weight: parseFloat(document.getElementById('weight').value),
+                    signature_move: document.getElementById('signature_move').value,
+                    short_description: document.getElementById('short_description').value,
+                    image: document.getElementById('image').value
+                };
+
+                // Send a POST request to the server to add the Pokemon
+                fetch('http://localhost:8080/api/pokemon/addPokemon', {
+                    // Specify the HTTP method
+                    method: 'POST',
+                    // Specify JSON content type
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    // Convert data to JSON string
+                    body: JSON.stringify(pokemonData)
+                })
+                .then(response => {
+                    // Check if response is not okay
+                    if (!response.ok) {
+                        throw new Error('response was not ok');
+                    }
+                    // Parse JSON response
+                    return response.json();
+                })
+                .then( data => {
+                    // Handle successful response
+                    console.log('Pokemon added successfully:', data);
+                    alert('Pokemon added successfully!');
+                    // Reset form fields
+                    pokemonForm.reset();
+                })
+                .catch(error => {
+                    // Handle errors if fetch or server request fails
+                    console.error('Error adding Pokemon:', error);
+                    alert('Failed to add Pokemon. Please try again.');
+                });
+            }
+
+            function goBack() {
+                window.location.href = '/ListOfPokemon.html';
+            }
+        </script>
+    </body>
+</html>

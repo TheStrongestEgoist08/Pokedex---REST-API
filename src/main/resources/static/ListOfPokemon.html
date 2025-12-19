@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pokémon List</title>
+        <style>
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                margin: 20px;
+                background-color: #f0f0f0;
+                color: #333;
+            }
+            h1 {
+                text-align: center;
+                margin-bottom: 20px;
+                color: #007bff;
+                font-size: 36px;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+                letter-spacing: 1px;
+                font-weight: bold;
+                text-transform: uppercase;
+                border: 2px solid #007bff;
+                padding: 10px;
+                border-radius: 12px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+                background-color: #fff;
+            }
+            th, td {
+                padding: 12px;
+                text-align: left;
+                border: 1px solid #ddd;
+            }
+            th {
+                background-color: #007bff;
+                color: #fff;
+                text-transform: uppercase;
+            }
+            tr:nth-child(even) {
+                    background-color: #f2f2f2;
+            }
+            tr:hover {
+                background-color: #ddd;
+            }
+            .pokemon-image {
+                max-width: 80px;
+                max-height: 80px;
+                display: block;
+                margin: 0 auto;
+            }
+            .action-buttons {
+                text-align: center;
+            }
+            .action-buttons button {
+                margin: 5px;
+                padding: 8px 12px;
+                border: none;
+                cursor: pointer;
+                font-size: 14px;
+                text-transform: uppercase;
+                border-radius: 4px;
+                transition: background-color 0.3s ease;
+            }
+            .action-buttons button.edit {
+                background-color: #28a745;
+                color: #fff;
+            }
+            .action-buttons button.edit:hover {
+                background-color: #218838;
+            }
+            .action-buttons button.delete {
+                background-color: #dc3545;
+                color: #fff;
+            }
+            .action-buttons button.delete:hover {
+                background-color: #c82333;
+            }
+            .type-column {
+                width: 120px;
+                text-align: center;
+            }
+            .type-label {
+                padding: 6px 12px;
+                border-radius: 20px;
+                margin: 4px;
+                font-size: 12px;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                display: inline-block;
+            }
+            .type-normal { background-color: #a8a878; color: #fff; }
+            .type-fire { background-color: #f08030; color: #fff; }
+            .type-water { background-color: #6890f0; color: #fff; }
+            .type-electric { background-color: #f8d030; color: #333; }
+            .type-grass { background-color: #78c850; color: #333; }
+            .type-ice { background-color: #98d8d8; color: #333; }
+            .type-fighting { background-color: #c03028; color: #fff; }
+            .type-poison { background-color: #a040a0; color: #fff; }
+            .type-ground { background-color: #e0c068; color: #333; }
+            .type-flying { background-color: #a890f0; color: #333; }
+            .type-psychic { background-color: #f85888; color: #fff; }
+            .type-bug { background-color: #a8b820; color: #fff; }
+            .type-rock { background-color: #b8a038; color: #333; }
+            .type-ghost { background-color: #705898; color: #fff; }
+            .type-dragon { background-color: #7038f8; color: #fff; }
+            .type-dark { background-color: #705848; color: #fff; }
+            .type-steel { background-color: #b8b8d0; color: #333; }
+            .type-fairy { background-color: #ee99ac; color: #333; }
+
+            .filter-container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+            }
+            .filter-container > div {
+                flex: 0 0 calc(44% - 10px);
+                margin-bottom: 10px;
+            }
+            .filter-container > div label {
+                margin-right: 10px;
+            }
+            .filter-container > div input[type="text"],
+            .filter-container > div select {
+                width: calc(100% - 110px);
+                padding: 8px;
+                font-size: 14px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                box-sizing: border-box;
+            }
+            .filter-container > div button {
+                padding: 10px 15px;
+                background-color: #007bff;
+                color: #fff;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            .filter-container > div button:hover {
+                background-color: #0056b3;
+            }
+            .filter-container > div select {
+                appearance: none;
+                background-color: #fff;
+                cursor: pointer;
+            }
+            .filter-container > div select:hover {
+                border-color: #007bff;
+            }
+            .filter-container > div select:focus {
+                outline: none;
+                border-color: #007bff;
+                box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+            }
+            .add-pokemon-btn {
+                text-align: left;
+                margin-bottom: 20px;
+                margin-top: 10px;
+            }
+            .add-pokemon-btn button {
+                background-color: #007bff;
+                color: #fff;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            .add-pokemon-btn button:hover {
+                background-color: #0056b3;
+            }
+            .search-section {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+            .search-section > div {
+                display: flex;
+                align-items: center;
+            }
+            .search-section label {
+                margin-right: 10px;
+            }
+            .search-section input[type="text"] {
+                width: 300px;
+                padding: 8px;
+                font-size: 14px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                box-sizing: border-box;
+            }
+            .button-container {
+                display: flex;
+            }
+            .button-container button {
+                margin-left: 10px;
+                padding: 10px 15px;
+                background-color: #007bff;
+                color: #fff;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            .button-container button:hover {
+                background-color: #0056b3;
+            }
+        </style>
+    </head>
+
+    <body>
+    <h1>Generation 1 Pokédex</h1>
+
+    <div class="add-pokemon-btn">
+        <button onclick="addPokemon()">Add Pokémon</button>
+    </div>
+
+    <div class="search-section">
+        <div>
+            <label for="nameSearch">Search by Name:</label>
+            <input type="text" id="nameSearch">
+            <div class="button-container">
+                <button onclick="searchPokemon()">Search</button>
+                <button onclick="showAllPokemon()">Show All</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="filter-container">
+        <div>
+            <label for="typeFilter">Filter by Type:</label>
+            <select id="typeFilter" onchange="filterByType()">
+                <option value="">All Types</option>
+                <option value="NORMAL">Normal</option>
+                <option value="FIRE">Fire</option>
+                <option value="WATER">Water</option>
+                <option value="ELECTRIC">Electric</option>
+                <option value="GRASS">Grass</option>
+                <option value="ICE">Ice</option>
+                <option value="FIGHTING">Fighting</option>
+                <option value="POISON">Poison</option>
+                <option value="GROUND">Ground</option>
+                <option value="FLYING">Flying</option>
+                <option value="PSYCHIC">Psychic</option>
+                <option value="BUG">Bug</option>
+                <option value="ROCK">Rock</option>
+                <option value="GHOST">Ghost</option>
+                <option value="DRAGON">Dragon</option>
+                <option value="DARK">Dark</option>
+                <option value="STEEL">Steel</option>
+                <option value="FAIRY">Fairy</option>
+            </select>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="text-align: center;">ID</th>
+                <th style="text-align: center;">Image</th>
+                <th style="text-align: center;">Name</th>
+                <th class="type-column" style="text-align: center;">Type</th>
+                <th style="text-align: center;">Health</th>
+                <th style="text-align: center;">Attack</th>
+                <th style="text-align: center;">Defense</th>
+                <th style="text-align: center;">Height [m]</th>
+                <th style="text-align: center;">Weight [kg]</th>
+                <th style="text-align: center;">Signature Move</th>
+                <th style="text-align: center;">Description</th>
+                <th style="text-align: center;">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="pokemonList">
+            <!-- Pokemon data will be inserted here -->
+        </tbody>
+    </table>
+
+    <script>
+        const baseURL = 'http://localhost:8080/api/pokemon';
+
+        let pokemonData = []; // Variable to store fetched Pokémon data
+
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchPokemonData();
+        });
+
+        async function fetchPokemonData() {
+            try {
+                // Fetch data from the specified URL using the fetch API
+                const response = await fetch(`${baseURL}/showAllPokemon`);
+                // Parse the response body as JSON
+                pokemonData = await response.json();
+                // Display pokemon data
+                displayPokemon(pokemonData);
+            } catch (error) {
+                // catch if there's an error encountered and show the error
+                console.error('Error fetching data:', error);
+            }
+        }
+
+        async function searchPokemon() {
+            // Get the search input value, trim whitespace, and convert to lowercase
+            const searchInput = document.getElementById('nameSearch').value.trim().toLowerCase();
+
+            try {
+                // Fetch Pokémon data by name from the server
+                const response = await fetch(`${baseURL}/getPokemonByName/${searchInput}`);
+                // Check if the response is not okay
+                if (!response.ok) {
+                    // Handle different HTTP error statuses
+                    if (response.status === 404) {
+                        // Display a message if Pokémon with the given name is not found
+                        displayPokemonNotFound();
+                    } else {
+                        // Throw an error for other HTTP status codes
+                        throw new Error('Failed to fetch data');
+                    }
+                } else {
+                    // Parse the response body as JSON to get the searched Pokémon data
+                    const searchedPokemon = await response.json();
+
+                    // Check if the returned array of Pokémon is empty
+                    if (!searchedPokemon.length) {
+                        // Display a message if no Pokémon matches the search criteria
+                        displayPokemonNotFound();
+                    } else {
+                        // Display the searched Pokémon data in the UI
+                        displayPokemon(searchedPokemon);
+                    }
+                }
+            } catch (error) {
+                // Catch and handle any errors that occur during fetching or parsing
+                console.error('Error searching by name:', error);
+            }
+        }
+
+        function displayPokemonNotFound() {
+            const pokemonListContainer = document.getElementById('pokemonList');
+            pokemonListContainer.innerHTML = '';
+            const row = document.createElement('tr');
+            row.innerHTML = `<td colspan="12">No Pokémon found.</td>`;
+            pokemonListContainer.appendChild(row);
+        }
+
+        function displayPokemon(pokemonList) {
+            const pokemonListContainer = document.getElementById('pokemonList');
+            pokemonListContainer.innerHTML = '';  // Clear the table rows
+
+            pokemonList.forEach(pokemon => {
+                const row = document.createElement('tr');
+                row.setAttribute('id', `pokemon-${pokemon.id}`);
+                row.innerHTML = `
+                    <td>${pokemon.id}</td>
+                    <td><img src="${pokemon.image}" class="pokemon-image" alt="${pokemon.name}"></td>
+                    <td>${pokemon.name}</td>
+                    <td class="type-column">
+                        <div class="type-container">
+                            <span class="type-label type-${pokemon.type1.toLowerCase()}">${pokemon.type1}</span>
+                            ${pokemon.type2 ? `<span class="type-label type-${pokemon.type2.toLowerCase()}">${pokemon.type2}</span>` : ''}
+                        </div>
+                    </td>
+                    <td>${pokemon.health}</td>
+                    <td>${pokemon.attack}</td>
+                    <td>${pokemon.defense}</td>
+                    <td>${pokemon.height}</td>
+                    <td>${pokemon.weight}</td>
+                    <td>${pokemon.signature_move}</td>
+                    <td>${pokemon.short_description}</td>
+                    <td class="action-buttons">
+                        <button class="edit" onclick="editPokemon(${pokemon.id})">Edit</button>
+                        <button class="delete" onclick="deletePokemon(${pokemon.id})">Delete</button>
+                    </td>
+                `;
+                pokemonListContainer.appendChild(row);
+            });
+        }
+
+        async function filterByType() {
+            const type = document.getElementById('typeFilter').value;
+            let filteredPokemon = [];
+            document.getElementById('nameSearch').value = '';
+
+            try {
+                if (type === '') {
+                    // Fetch all Pokémon if no type selected
+                    const response = await fetch(`${baseURL}/showAllPokemon`);
+                    filteredPokemon = await response.json();
+                } else {
+                    // Fetch Pokémon filtered by type
+                    const response = await fetch(`${baseURL}/filterPokemonByType/${type}`);
+                    if (!response.ok) {
+                        if (response.status === 404) {
+                            displayPokemonNotFound(); // Handle "No Pokémon found" case
+                        } else {
+                            throw new Error('Failed to fetch data');
+                        }
+                    } else {
+                        filteredPokemon = await response.json();
+                    }
+                }
+
+                if (filteredPokemon.length === 0) {
+                    // Ensure "No Pokémon found" is displayed
+                    displayPokemonNotFound();
+                } else {
+                    // Display filtered Pokémon
+                    displayPokemon(filteredPokemon);
+                }
+            } catch (error) {
+                console.error('Error filtering by type:', error);
+            }
+        }
+
+        function showAllPokemon() {
+            document.getElementById('nameSearch').value = '';
+            const typeFilter = document.getElementById('typeFilter');
+            typeFilter.value = '';
+            filterByType();
+        }
+        function editPokemon(id) {
+            window.location.href = `/updatePokemon.html?id=${id}`;
+        }
+
+        async function deletePokemon(id) {
+            const confirmed = confirm('Are you sure you want to delete?');
+            if (!confirmed) {
+                return false;
+            }
+            try {
+                const response = await fetch(`${baseURL}/deletePokemon/${id}`, {
+                    method: 'DELETE'
+                });
+                if (!response.ok) {
+                    throw new Error('Failed to delete Pokémon.');
+                }
+                const pokemonRow = document.getElementById(`pokemon-${id}`);
+                if (pokemonRow) {
+                    pokemonRow.remove();
+                }
+
+                alert('Pokémon deleted successfully.');
+
+                return true;
+            } catch (error) {
+                console.error('Error deleting Pokémon:', error);
+                throw error;
+            }
+        }
+        function addPokemon() {
+            window.location.href = '/addPokemon.html';
+        }
+    </script>
+    </body>
+</html>
